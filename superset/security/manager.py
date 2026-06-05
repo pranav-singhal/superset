@@ -50,7 +50,7 @@ from flask_appbuilder.security.views import (
 )
 from flask_babel import lazy_gettext as _
 from flask_login import AnonymousUserMixin, LoginManager
-from jwt.api_jwt import _jwt_global_obj
+from jwt.api_jwt import PyJWT
 from sqlalchemy import and_, inspect, or_
 from sqlalchemy.engine.base import Connection
 from sqlalchemy.orm import eagerload
@@ -625,7 +625,7 @@ class SupersetSecurityManager(  # pylint: disable=too-many-public-methods
     )
 
     guest_user_cls = GuestUser
-    pyjwt_for_guest_token = _jwt_global_obj
+    pyjwt_for_guest_token = PyJWT()
 
     def create_login_manager(self, app: Flask) -> LoginManager:
         lm = super().create_login_manager(app)
